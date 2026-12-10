@@ -66,3 +66,15 @@ def test_stock_status_threshold_10():
     assert stock_status(10, 30) == 'ใกล้หมด'
     assert stock_status(11, 11) == 'ปกติ'
     assert stock_status(0, 0, sold_ever=False) == 'ยังไม่เปิดขาย'
+
+
+@pytest.mark.skipif(not os.environ.get('REKA_MASTER_FILE'), reason='ไม่มีไฟล์ master')
+def test_detect_new_codes_real():
+    from reka_core.master import load_master_xlsx, detect_new_codes
+    m = load_master_xlsx(os.environ['REKA_MASTER_FILE'])
+    assert len(m.products) > 1500
+    found = detect_new_codes([('L10MB-M', ''), ('L10ZZZ-M', ''), ('X99AB-M', '')], m)
+    levels = {n.code: n.level for n in found}
+    assert 'L10MB-M' not in levels           # มีอยู่แล้ว
+    assert levels['L10ZZZ-M'] == 'B'         # สีใหม่
+    assert levels['X99AB-M'] == 'C'          # ประเภทใหม่

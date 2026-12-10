@@ -44,7 +44,7 @@ def parse_code(code: str) -> ParsedCode:
     for p in sorted(PREFIXES, key=len, reverse=True):
         if body.startswith(p):
             rest = body[len(p):]
-            if rest and rest[0].isalpha():
+            if rest and rest[0].isupper():
                 cands.append((p, rest))
     if not cands:
         return ParsedCode(code, None, None, m.group('size'), bool(m.group('j')), [])
