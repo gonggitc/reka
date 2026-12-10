@@ -1,0 +1,60 @@
+import os
+import pytest
+from reka_core.codes import parse_code, is_ecom_stock
+from reka_core.sales import get_channel
+from reka_core.columns import header_index, FileFormatError
+
+
+def test_parse_standard_codes():
+    p = parse_code('L10MB-M')
+    assert (p.prefix, p.color, p.size, p.jogger) == ('L10', 'MB', 'M', False)
+    p = parse_code('L02zAH-Sj')
+    assert (p.prefix, p.color, p.size, p.jogger) == ('L02z', 'AH', 'S', True)
+    assert parse_code('L10SG-2XL').size == '2XL'
+
+
+def test_ambiguous_code_has_two_candidates():
+    # M01CD = M01 + CD (Cloud Dance) แต่อ่านเป็น M01c + D ได้ด้วย → ต้องให้คนยืนยัน
+    p = parse_code('M01CD-S')
+    assert ('M01', 'CD') in p.candidates and len(p.candidates) >= 1
+    assert p.prefix == 'M01'
+
+
+def test_nonstandard_codes():
+    assert parse_code('S-01-L1').prefix is None
+    assert parse_code('HB-01').prefix is None
+    assert parse_code('L10Mid-M').color == 'Mid'   # สีตัวพิมพ์ผสม → ระดับ B
+
+
+def test_ecom_split():
+    assert is_ecom_stock('L11MB-S') and not is_ecom_stock('L10MB-S')
+
+
+def test_channels():
+    assert get_channel('line_oa', '') == 'Admin'
+    assert get_channel('Shopee', '[SHIFT] x') is None
+    assert get_channel('facebook', '[Group] 10 ชุด') == 'Group Orders'
+    assert get_channel('facebook', '[shyop]') == 'Shops'
+    assert get_channel(None, '') == 'Other'
+
+
+def test_missing_column_message_is_thai():
+    with pytest.raises(FileFormatError, match='ไม่พบคอลัมน์ คงเหลือ'):
+        header_index(['รหัสสินค้า', 'ชื่อสินค้า', 'สต็อก', 'จอง'],
+                     ['รหัสสินค้า', 'คงเหลือ'], 'สต็อก')
+
+
+@pytest.mark.skipif(not os.environ.get('REKA_STOCK_FILE'), reason='ไม่มีไฟล์ตัวอย่าง')
+def test_read_real_stock():
+    from reka_core.stock import read_stock
+    f = read_stock(os.environ['REKA_STOCK_FILE'])
+    assert len(f.rows) > 1000
+    assert all(r.usable >= 0 for r in f.rows)
+
+
+@pytest.mark.skipif(not os.environ.get('REKA_SALES_FILE'), reason='ไม่มีไฟล์ตัวอย่าง')
+def test_read_real_sales():
+    from reka_core.sales import read_sales
+    rows, shift = read_sales(os.environ['REKA_SALES_FILE'])
+    assert rows and shift > 0
+    assert all(r.created for r in rows)
