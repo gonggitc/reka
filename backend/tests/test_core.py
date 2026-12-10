@@ -58,3 +58,11 @@ def test_read_real_sales():
     rows, shift = read_sales(os.environ['REKA_SALES_FILE'])
     assert rows and shift > 0
     assert all(r.created for r in rows)
+
+
+def test_stock_status_threshold_10():
+    from reka_core.stock import stock_status
+    assert stock_status(0, 5) == 'หมด'
+    assert stock_status(10, 30) == 'ใกล้หมด'
+    assert stock_status(11, 11) == 'ปกติ'
+    assert stock_status(0, 0, sold_ever=False) == 'ยังไม่เปิดขาย'

@@ -50,3 +50,20 @@ def read_stock(path) -> StockFile:
             f'มี {len(negative)} รหัสที่คงเหลือติดลบ (ยอดจองมากกว่าสต็อก) นับเป็น 0: '
             + ', '.join(negative[:10]) + (' …' if len(negative) > 10 else ''))
     return out
+
+
+# เกณฑ์สถานะสต็อก (ไม่มี velocity) — Gong เลือก 1–10 ชิ้นต่อไซส์ = ใกล้หมด (10 ธ.ค. 2569)
+# ปรับค่าได้จากหน้าตั้งค่าในอนาคต
+LOW_STOCK_MAX = 10
+
+
+def stock_status(top: int, pant: int, sold_ever: bool = True,
+                 low_max: int = LOW_STOCK_MAX) -> str:
+    """คืน 'ยังไม่เปิดขาย' / 'หมด' / 'ใกล้หมด' / 'ปกติ' ต่อ 1 แถว (สี × ไซส์)"""
+    if top <= 0 and pant <= 0 and not sold_ever:
+        return 'ยังไม่เปิดขาย'
+    if top <= 0 or pant <= 0:
+        return 'หมด'
+    if top <= low_max or pant <= low_max:
+        return 'ใกล้หมด'
+    return 'ปกติ'
