@@ -4,6 +4,10 @@ import re
 import openpyxl
 from .codes import parse_code, SIZES
 
+# รหัสสีที่ไม่เป็นมาตรฐานแต่ยืนยันแล้ว (รหัสย่อ upper -> ชื่อสี)
+# Bill = Billie Blue — ยืนยันโดย Gong 10 ธ.ค. 2569 (ในเว็บจริงจะเก็บในตาราง colors)
+COLOR_ALIASES = {'BILL': 'Billie Blue'}
+
 NON_UNIFORM_LINES = ('others', 'underscrubs', 'shoes', 'gown', 'suit')
 
 
@@ -100,9 +104,11 @@ def detect_new_codes(codes_with_names, master: Master):
             continue
         abbr = pc.color.upper()
         known = cmap.get(abbr)
+        if abbr in COLOR_ALIASES:
+            known = {COLOR_ALIASES[abbr]}
         if len(pc.candidates) > 1:
             lvl, why = 'B', 'อ่านรหัสได้มากกว่าหนึ่งแบบ'
-        elif not pc.color.isupper():
+        elif not pc.color.isupper() and abbr not in COLOR_ALIASES:
             lvl, why = 'B', f'รหัสสี "{pc.color}" ไม่ใช่รูปแบบมาตรฐาน'
         elif not known:
             lvl, why = 'B', f'สีใหม่ "{abbr}" ยังไม่มีในระบบ'

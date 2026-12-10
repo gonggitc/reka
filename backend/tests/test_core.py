@@ -78,3 +78,11 @@ def test_detect_new_codes_real():
     assert 'L10MB-M' not in levels           # มีอยู่แล้ว
     assert levels['L10ZZZ-M'] == 'B'         # สีใหม่
     assert levels['X99AB-M'] == 'C'          # ประเภทใหม่
+
+
+@pytest.mark.skipif(not os.environ.get('REKA_MASTER_FILE'), reason='ไม่มีไฟล์ master')
+def test_bill_alias_is_billie_blue():
+    from reka_core.master import load_master_xlsx, detect_new_codes
+    m = load_master_xlsx(os.environ['REKA_MASTER_FILE'])
+    n = detect_new_codes([('L20Bill-XS', '')], m)[0]
+    assert (n.level, n.color_guess) == ('A', 'Billie Blue')
