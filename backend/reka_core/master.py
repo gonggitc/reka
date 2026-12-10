@@ -31,15 +31,7 @@ class Master:
             pc = parse_code(p.code)
             if pc.color and p.color:
                 out.setdefault(pc.color.upper(), set()).add(p.color)
-        # ใช้ชื่อสีที่เดาได้จากรหัสอื่นที่ใช้รหัสสีเดียวกัน
-    by_abbr = {}
-    for n in out:
-        if n.color_abbr and n.color_guess:
-            by_abbr.setdefault(n.color_abbr.upper(), n.color_guess)
-    for n in out:
-        if n.color_abbr and not n.color_guess:
-            n.color_guess = by_abbr.get(n.color_abbr.upper())
-    return out
+        return out
 
     def prefix_lines(self):
         """prefix -> product line ที่พบ"""
@@ -48,15 +40,7 @@ class Master:
             pc = parse_code(p.code)
             if pc.prefix and p.product_line:
                 out.setdefault(pc.prefix, set()).add(p.product_line)
-        # ใช้ชื่อสีที่เดาได้จากรหัสอื่นที่ใช้รหัสสีเดียวกัน
-    by_abbr = {}
-    for n in out:
-        if n.color_abbr and n.color_guess:
-            by_abbr.setdefault(n.color_abbr.upper(), n.color_guess)
-    for n in out:
-        if n.color_abbr and not n.color_guess:
-            n.color_guess = by_abbr.get(n.color_abbr.upper())
-    return out
+        return out
 
 
 def load_master_xlsx(path) -> Master:
