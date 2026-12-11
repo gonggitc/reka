@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'backend'))
 
 from fastapi import FastAPI, Request, Response, HTTPException          # noqa: E402
 from fastapi.responses import JSONResponse                              # noqa: E402
-from reka_core.auth import check_login                                  # noqa: E402
+from reka_core.auth import check_login, session_secret                                  # noqa: E402
 from reka_core.columns import FileFormatError                           # noqa: E402
 from reka_core.master import load_master_json, detect_new_codes, Master, Product         # noqa: E402
 from reka_core.stock import parse_stock_rows                            # noqa: E402
@@ -34,10 +34,10 @@ TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', '
 
 
 def _secret():
-    s = os.environ.get('REKA_SESSION_SECRET', '')
-    if len(s) < 16:
-        raise HTTPException(503, 'ยังไม่ได้ตั้งค่า REKA_SESSION_SECRET บน server')
-    return s.encode()
+    s = session_secret()
+    if not s:
+        raise HTTPException(503, 'ยังไม่ได้ตั้งค่าบัญชีเข้าสู่ระบบบน server')
+    return s
 
 
 def _sign(exp: int) -> str:

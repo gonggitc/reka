@@ -136,3 +136,11 @@ def test_stock_report_segments_add_up():
     assert tt == sum(s['top'] for s in e['sheets']) + sum(s['top'] for s in n['sheets'])
     assert tt > 0
     assert stock_excel(t, '11 ธ.ค. 2569')[:2] == b'PK'
+
+
+def test_plain_password_env_and_derived_secret():
+    from reka_core.auth import check_login, session_secret
+    env = {'REKA_LOGIN_EMAIL': 'staff@example.com', 'REKA_LOGIN_PASSWORD': 'abc'}
+    assert check_login('staff@example.com', 'abc', env)
+    assert not check_login('staff@example.com', 'abcd', env)
+    assert len(session_secret(env)) == 32 and session_secret({}) == b''

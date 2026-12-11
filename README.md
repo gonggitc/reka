@@ -29,7 +29,7 @@ python dev.py   # เปิด http://localhost:8000
 
 ## Deploy (Vercel ฟรี)
 1. Vercel → Add New → Project → Import `reka` (ไม่ต้องตั้ง build ใดๆ)
-2. Settings → Environment Variables: `REKA_LOGIN_EMAIL`, `REKA_LOGIN_PASSWORD_HASH`, `REKA_SESSION_SECRET`
+2. Settings → Environment Variables: `REKA_LOGIN_EMAIL` และ `REKA_LOGIN_PASSWORD` (หรือ `REKA_LOGIN_PASSWORD_HASH`), ใส่ `REKA_SESSION_SECRET` เพิ่มได้ถ้าต้องการ
 3. Redeploy
 
 ไฟล์ Excel ถูกอ่านในเบราว์เซอร์ (`public/xlsx-lite.js`) แล้วส่งเฉพาะคอลัมน์ที่ใช้ไปที่ API
