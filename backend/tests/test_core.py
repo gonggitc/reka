@@ -94,3 +94,13 @@ def test_sky_is_sky_blue():
     m = load_master_xlsx(os.environ['REKA_MASTER_FILE'])
     n = detect_new_codes([('L10SKY-M', 'สี Sky - x')], m)[0]
     assert (n.level, n.color_guess) == ('A', 'Sky Blue')
+
+
+def test_shared_login_uses_hash_from_env():
+    from reka_core.auth import hash_password, check_login
+    env = {'REKA_LOGIN_EMAIL': 'staff@example.com',
+           'REKA_LOGIN_PASSWORD_HASH': hash_password('test-pass')}
+    assert check_login('Staff@example.com ', 'test-pass', env)
+    assert not check_login('staff@example.com', 'wrong', env)
+    assert not check_login('other@example.com', 'test-pass', env)
+    assert not check_login('staff@example.com', 'test-pass', {})   # ไม่ได้ตั้งค่า = เข้าไม่ได้
