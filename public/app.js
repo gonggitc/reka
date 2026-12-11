@@ -7,7 +7,7 @@ const COLOR_HEX = {'Espresso Black':'#2c1810','Midnight Blue':'#191970','Space G
   'Sapwood':'#c8a882','Aldehyde':'#8fbc8f','Purple Iris':'#7b5ea7','Heartwood':'#8b4513','Ash Blue':'#b0c4de',
   'Blush Pink':'#ffb6c1','Lunar':'#c8c8d4','Grey Matter':'#9ca3af','New Alpine Green':'#6b8e6b','French Taupe':'#b09080',
   'Glacier Grey':'#c0c8d0','Billie Blue':'#4169e1','Forest Green':'#228b22','Sun Kissed':'#f4a460','Cloud Dance':'#f0f0f8',
-  'Navy Blue':'#003080','Americano':'#6f4e37','Honeydew':'#cfe0a8','Sky Blue':'#87ceeb'};
+  'Navy Blue':'#003080','Americano':'#6f4e37','Honeydew':'#cfe0a8','Sky':'#87ceeb'};
 let tab = 'stock', last = null;   // last = {kind, rows, newCodes}
 const fmt = (n) => Math.round(n).toLocaleString('th-TH');
 const baht = (n) => n >= 1e6 ? '฿' + (n / 1e6).toFixed(2) + 'M' : '฿' + fmt(n);

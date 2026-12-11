@@ -89,11 +89,11 @@ def test_bill_alias_is_billie_blue():
 
 
 @pytest.mark.skipif(not os.environ.get('REKA_MASTER_FILE'), reason='ไม่มีไฟล์ master')
-def test_sky_is_sky_blue():
+def test_sky_is_sky():
     from reka_core.master import load_master_xlsx, detect_new_codes
     m = load_master_xlsx(os.environ['REKA_MASTER_FILE'])
     n = detect_new_codes([('L10SKY-M', 'สี Sky - x')], m)[0]
-    assert (n.level, n.color_guess) == ('A', 'Sky Blue')
+    assert (n.level, n.color_guess) == ('A', 'Sky')
 
 
 def test_shared_login_uses_hash_from_env():
