@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reka Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="/xlsx-lite.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">REKA SCRUBS <span>ระบบรายงานภายใน</span></div>
+  <nav id="nav" hidden>
+    <button data-tab="stock" class="on">รายงานสต็อก</button>
+    <button data-tab="sales">รายงานยอดขาย</button>
+    <button id="logout" class="ghost">ออกจากระบบ</button>
+  </nav>
+</header>
+
+<main>
+  <section id="login" class="card narrow" hidden>
+    <h1>เข้าสู่ระบบ</h1>
+    <form id="loginForm">
+      <label>อีเมล<input name="email" type="email" required autocomplete="username"></label>
+      <label>รหัสผ่าน<input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">เข้าสู่ระบบ</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="card upload">
+      <h1 id="title">รายงานสต็อก</h1>
+      <p class="hint" id="hint">อัปโหลดไฟล์สต็อก (เช่น Data_10-12-2026.xlsx)</p>
+      <div class="row">
+        <label>ชื่อผู้อัปโหลด<input id="uploader" placeholder="เช่น สมหญิง" required></label>
+        <label>ช่องทาง
+          <select id="segment">
+            <option value="total">ทั้งหมด</option>
+            <option value="ecom">E-commerce</option>
+            <option value="nonecom">Non-e-commerce</option>
+          </select>
+        </label>
+        <label class="file">ไฟล์ Excel<input id="file" type="file" accept=".xlsx,.xls"></label>
+      </div>
+      <p class="err" id="err"></p>
+      <p class="busy" id="busy" hidden>กำลังประมวลผล…</p>
+    </div>
+    <div id="codes"></div>
+    <div id="report"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

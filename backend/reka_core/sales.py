@@ -52,7 +52,12 @@ def _date(v):
 def read_sales(path):
     """คืน (rows, excluded_shift_count)"""
     ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
-    it = ws.iter_rows(values_only=True)
+    return parse_sales_rows(ws.iter_rows(values_only=True))
+
+
+def parse_sales_rows(rows):
+    """rows: iterable โดยแถวแรกคือหัวคอลัมน์ คืน (rows, excluded_shift_count)"""
+    it = iter(rows)
     idx = header_index(next(it), SALES_COLUMNS, 'ยอดขาย')
     rows, shift = [], 0
     for r in it:

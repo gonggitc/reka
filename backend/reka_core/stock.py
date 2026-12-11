@@ -30,7 +30,12 @@ def _int(v):
 
 def read_stock(path) -> StockFile:
     ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
-    it = ws.iter_rows(values_only=True)
+    return parse_stock_rows(ws.iter_rows(values_only=True))
+
+
+def parse_stock_rows(rows) -> StockFile:
+    """rows: iterable โดยแถวแรกคือหัวคอลัมน์"""
+    it = iter(rows)
     idx = header_index(next(it), STOCK_COLUMNS, 'สต็อก')
     rows, negative = [], []
     for r in it:

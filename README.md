@@ -18,3 +18,19 @@ pip install -r requirements.txt
 REKA_STOCK_FILE=/path/stock.xlsx REKA_SALES_FILE=/path/sales.xlsx pytest
 ```
 ห้าม commit ไฟล์ข้อมูลจริงเข้า repo (มีข้อมูลลูกค้า)
+
+## รันในเครื่อง
+```
+pip install -r requirements.txt uvicorn
+export REKA_LOGIN_EMAIL=... REKA_SESSION_SECRET=<สุ่ม 32 ตัวอักษรขึ้นไป>
+export REKA_LOGIN_PASSWORD_HASH=$(cd backend && python -m reka_core.auth)
+python dev.py   # เปิด http://localhost:8000
+```
+
+## Deploy (Vercel ฟรี)
+1. Vercel → Add New → Project → Import `reka` (ไม่ต้องตั้ง build ใดๆ)
+2. Settings → Environment Variables: `REKA_LOGIN_EMAIL`, `REKA_LOGIN_PASSWORD_HASH`, `REKA_SESSION_SECRET`
+3. Redeploy
+
+ไฟล์ Excel ถูกอ่านในเบราว์เซอร์ (`public/xlsx-lite.js`) แล้วส่งเฉพาะคอลัมน์ที่ใช้ไปที่ API
+ชื่อ/ที่อยู่ลูกค้าไม่ถูกส่ง และเบอร์โทรถูก hash ก่อนส่ง

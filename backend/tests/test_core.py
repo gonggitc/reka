@@ -120,3 +120,19 @@ def test_sales_report_month():
     assert abs(t['kpi']['revenue'] - e['kpi']['revenue'] - n['kpi']['revenue']) < 1
     assert t['kpi']['orders'] == e['kpi']['orders'] + n['kpi']['orders']
     assert t['kpi']['uniforms'] > 0 and t['top_colors']
+
+
+@pytest.mark.skipif(not (os.environ.get('REKA_MASTER_FILE') and os.environ.get('REKA_STOCK_FILE')),
+                    reason='ไม่มีไฟล์')
+def test_stock_report_segments_add_up():
+    from reka_core.master import load_master_xlsx
+    from reka_core.stock import read_stock
+    from reka_core.stock_report import build_stock_report
+    from reka_core.excel import stock_excel
+    m = load_master_xlsx(os.environ['REKA_MASTER_FILE'])
+    f = read_stock(os.environ['REKA_STOCK_FILE'])
+    t, e, n = (build_stock_report(f.rows, m, s) for s in ('total', 'ecom', 'nonecom'))
+    tt = sum(s['top'] for s in t['sheets'])
+    assert tt == sum(s['top'] for s in e['sheets']) + sum(s['top'] for s in n['sheets'])
+    assert tt > 0
+    assert stock_excel(t, '11 ธ.ค. 2569')[:2] == b'PK'

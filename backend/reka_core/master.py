@@ -141,3 +141,13 @@ def detect_new_codes(codes_with_names, master: Master):
         if n.color_abbr and not n.color_guess:
             n.color_guess = by_abbr.get(n.color_abbr.upper())
     return out
+
+
+def load_master_json(path) -> Master:
+    """โหลดจาก data/products.json (นำเข้าจาก Product_code_fixed.xlsx เมื่อ 11 ธ.ค. 2569)"""
+    import json
+    m = Master()
+    with open(path, encoding='utf-8') as f:
+        for code, color, line, size in json.load(f):
+            m.products[code.upper()] = Product(code, color, line, size)
+    return m

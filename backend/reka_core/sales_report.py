@@ -3,6 +3,12 @@ from collections import defaultdict
 from .sales import segment_of
 from .master import COLOR_ALIASES
 from .codes import parse_code
+import re
+
+
+def normalize_color(name: str) -> str:
+    """'MidnightBlue' -> 'Midnight Blue', 'SpaceGrey' -> 'Space Grey'"""
+    return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', (name or '').strip())
 
 
 def is_pants_line(product_line: str, code: str) -> bool:
@@ -38,8 +44,8 @@ def build_sales_report(rows, master, segment='total'):
             ch[r.channel]['uniforms'] += r.qty
         if p and p.is_uniform:
             types[line] += r.qty
-            if not line.startswith('4.'):          # ออเดอร์กลุ่มไม่มีสีเดียว
-                colors[p.color or 'ไม่ทราบสี'] += r.qty
+            if not line.startswith('4.') and p.color.lower() != 'custom':   # กลุ่ม/สั่งพิเศษไม่มีสีเดียว
+                colors[normalize_color(p.color) or 'ไม่ทราบสี'] += r.qty
         elif p is None:
             pc = parse_code(r.code)
             if pc.color and pc.color.upper() in COLOR_ALIASES:
