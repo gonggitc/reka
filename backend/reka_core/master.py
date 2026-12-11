@@ -6,7 +6,10 @@ from .codes import parse_code, SIZES
 
 # รหัสสีที่ไม่เป็นมาตรฐานแต่ยืนยันแล้ว (รหัสย่อ upper -> ชื่อสี)
 # Bill = Billie Blue — ยืนยันโดย Gong 10 ธ.ค. 2569 (ในเว็บจริงจะเก็บในตาราง colors)
-COLOR_ALIASES = {'BILL': 'Billie Blue'}
+COLOR_ALIASES = {
+    'BILL': 'Billie Blue',
+    'SKY': 'Sky Blue',     # ยืนยันโดย Gong 11 ธ.ค. 2569
+}
 
 NON_UNIFORM_LINES = ('others', 'underscrubs', 'shoes', 'gown', 'suit')
 
@@ -64,6 +67,12 @@ def load_master_xlsx(path) -> Master:
     return m
 
 
+def _same_color(a: str, b: str) -> bool:
+    """'Sky' กับ 'Sky Blue' ถือว่าตรงกัน (ชื่อหนึ่งอยู่ในอีกชื่อ)"""
+    a, b = a.replace(' ', '').lower(), b.replace(' ', '').lower()
+    return a in b or b in a
+
+
 def color_from_name(name: str):
     """เดาชื่อสีจากชื่อสินค้าในไฟล์ขาย เช่น '... สี Space Grey - ...'"""
     m = re.search(r'สี\s*([A-Za-z][A-Za-z ]+?)\s*(?:[-–(]|$)', name or '')
@@ -114,7 +123,7 @@ def detect_new_codes(codes_with_names, master: Master):
             lvl, why = 'B', f'สีใหม่ "{abbr}" ยังไม่มีในระบบ'
         elif len(known) > 1:
             lvl, why = 'B', f'รหัสสี "{abbr}" ใช้กับหลายชื่อสี: ' + ', '.join(sorted(known))
-        elif guess and guess.replace(' ', '').lower() != next(iter(known)).replace(' ', '').lower():
+        elif guess and not _same_color(guess, next(iter(known))):
             lvl, why = 'B', f'ชื่อสีในไฟล์ "{guess}" ไม่ตรงกับ "{next(iter(known))}"'
         elif pc.size not in SIZES:
             lvl, why = 'B', f'ไซส์ "{pc.size}" ไม่อยู่ในรายการ'
