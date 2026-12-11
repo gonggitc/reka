@@ -106,7 +106,6 @@ async function run() {
 
 $('#file').onchange = async (e) => {
   const file = e.target.files[0]; if (!file) return;
-  if (!$('#uploader').value.trim()) { $('#err').textContent = 'กรุณากรอกชื่อผู้อัปโหลดก่อน'; e.target.value = ''; return; }
   $('#err').textContent = ''; $('#busy').hidden = false; $('#report').innerHTML = ''; $('#codes').innerHTML = '';
   try { last = {kind: tab, rows: await readFile(file, tab === 'stock' ? STOCK_COLS : SALES_COLS), file: file.name, skipped: []}; await run(); }
   catch (err) { $('#err').textContent = err.message; $('#busy').hidden = true; }
@@ -200,7 +199,7 @@ function salesHtml(r) {
     <div style="width:${y / rev * 100}%;background:var(--teal)">ปักชื่อ ${baht(y)} (${pct(y, rev)})</div>
     <div style="width:${no / rev * 100}%;background:#9ca3af">ไม่ปักชื่อ ${baht(no)} (${pct(no, rev)})</div></div>`;
   if (r.unknown_codes.length) h += `<p class="warn">รหัสที่ไม่มีในฐานข้อมูล ${r.unknown_codes.length} รหัส (ไม่นับในสี/ประเภทสินค้า): ${esc(r.unknown_codes.slice(0, 8).join(', '))}</p>`;
-  return h + `<p class="foot">สร้างโดย Reka Analytics · ไฟล์: ${esc(last.file)} · อัปโหลดโดย ${esc($('#uploader').value)} · หน่วยเงิน: บาท</p></div>`;
+  return h + `<p class="foot">สร้างโดย Reka Analytics · ไฟล์: ${esc(last.file)} · หน่วยเงิน: บาท</p></div>`;
 }
 
 function bindReport() {

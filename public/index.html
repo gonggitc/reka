@@ -36,7 +36,8 @@
       <p class="hint" id="hint">อัปโหลดไฟล์สต็อก (เช่น Data_10-12-2026.xlsx)</p>
       <details class="howto" open><summary>วิธีดึงไฟล์จาก Shipnity</summary><div id="howto"></div></details>
       <div class="row">
-        <label>ชื่อผู้อัปโหลด<input id="uploader" placeholder="เช่น สมหญิง" required></label>
+        <!-- ชื่อผู้อัปโหลด: ซ่อนไว้จนกว่าจะมีประวัติการใช้งาน (ต้องเชื่อม Supabase) -->
+        <input id="uploader" type="hidden" value="">
         <label>ช่องทาง
           <select id="segment">
             <option value="total">ทั้งหมด</option>
