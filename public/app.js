@@ -145,10 +145,10 @@ function stockHtml(r) {
     <div class="kpi" style="border-color:#d97706"><b>${fmt(tot.low)}</b><span>SKU ใกล้หมด (1–${r.low_max} ชิ้น)</span></div>
     <div class="kpi" style="border-color:var(--gold)"><b>${r.sheets.reduce((a, s) => a + s.colors.length, 0)}</b><span>สี × ประเภท</span></div></div>
     <h3>แยกตามประเภทสินค้า</h3><table><tr><th>ประเภทสินค้า</th><th class="n">จำนวนสี</th><th class="n">เสื้อ</th><th class="n">กางเกง</th><th class="n">หมด</th><th class="n">ใกล้หมด</th></tr>`;
-  r.sheets.forEach((s) => h += `<tr><td>${esc(s.name_th)}</td><td class="n">${s.colors.length}</td><td class="n">${fmt(s.top)}</td><td class="n">${fmt(s.pant)}</td><td class="n">${s.out}</td><td class="n">${s.low}</td></tr>`);
+  r.sheets.forEach((s) => h += `<tr><td>${esc(s.sheet)}</td><td class="n">${s.colors.length}</td><td class="n">${fmt(s.top)}</td><td class="n">${fmt(s.pant)}</td><td class="n">${s.out}</td><td class="n">${s.low}</td></tr>`);
   h += `</table><div class="actions noprint"><button id="xlsx">ดาวน์โหลด Excel</button><button class="sec" id="onlyLow">แสดงเฉพาะที่หมด / ใกล้หมด</button></div></div>`;
   r.sheets.filter((s) => s.colors.length).forEach((s) => {
-    h += `<details><summary>${esc(s.name_th)} <span class="pill หมด">หมด ${s.out}</span><span class="pill ใกล้หมด">ใกล้หมด ${s.low}</span></summary><div>
+    h += `<details><summary>${esc(s.sheet)} <span class="pill หมด">หมด ${s.out}</span><span class="pill ใกล้หมด">ใกล้หมด ${s.low}</span></summary><div>
       <table><tr><th>สี</th><th>ไซส์</th><th class="n">เสื้อ</th><th class="n">กางเกง</th><th>สถานะ</th></tr>`;
     s.colors.forEach((c) => {
       c.rows.forEach((x) => h += `<tr class="st-${x.status}" data-st="${x.status}"><td><span class="dot" style="background:${COLOR_HEX[c.color] || '#888'}"></span>${esc(c.color)}</td><td>${x.size}</td><td class="n">${x.top}</td><td class="n">${x.pant}</td><td><span class="pill ${x.status}">${x.status}</span></td></tr>`);
