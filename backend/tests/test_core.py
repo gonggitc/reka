@@ -104,3 +104,19 @@ def test_shared_login_uses_hash_from_env():
     assert not check_login('staff@example.com', 'wrong', env)
     assert not check_login('other@example.com', 'test-pass', env)
     assert not check_login('staff@example.com', 'test-pass', {})   # ไม่ได้ตั้งค่า = เข้าไม่ได้
+
+
+@pytest.mark.skipif(not (os.environ.get('REKA_MASTER_FILE') and os.environ.get('REKA_SALES_MONTH_FILE')),
+                    reason='ไม่มีไฟล์ขายรายเดือน')
+def test_sales_report_month():
+    from reka_core.master import load_master_xlsx
+    from reka_core.sales import read_sales
+    from reka_core.sales_report import build_sales_report
+    m = load_master_xlsx(os.environ['REKA_MASTER_FILE'])
+    rows, _ = read_sales(os.environ['REKA_SALES_MONTH_FILE'])
+    t = build_sales_report(rows, m)
+    e = build_sales_report(rows, m, 'ecom')
+    n = build_sales_report(rows, m, 'nonecom')
+    assert abs(t['kpi']['revenue'] - e['kpi']['revenue'] - n['kpi']['revenue']) < 1
+    assert t['kpi']['orders'] == e['kpi']['orders'] + n['kpi']['orders']
+    assert t['kpi']['uniforms'] > 0 and t['top_colors']
