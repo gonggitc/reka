@@ -1,4 +1,4 @@
-"""API ของเว็บ Reka (Vercel Python Function)
+"""API ของเว็บ Reka (Vercel — FastAPI preset, ไฟล์ใน public/ ถูกเสิร์ฟจาก CDN)
 
 ไฟล์ Excel ถูกอ่านในเบราว์เซอร์ แล้วส่งมาเฉพาะคอลัมน์ที่ใช้ (ไม่ส่งชื่อ/ที่อยู่ลูกค้า,
 เบอร์โทรถูก hash ในเบราว์เซอร์) จึงไม่ติดข้อจำกัดขนาดไฟล์ของ Vercel
@@ -12,7 +12,7 @@ import sys
 import time
 from datetime import datetime, timezone, timedelta
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'backend'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backend'))
 
 from fastapi import FastAPI, Request, Response, HTTPException          # noqa: E402
 from fastapi.responses import JSONResponse                              # noqa: E402
@@ -26,7 +26,7 @@ from reka_core.sales_report import build_sales_report                   # noqa: 
 from reka_core.excel import stock_excel                                 # noqa: E402
 
 app = FastAPI()
-MASTER = load_master_json(os.path.join(os.path.dirname(__file__), '..', 'backend', 'data', 'products.json'))
+MASTER = load_master_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backend', 'data', 'products.json'))
 COOKIE = 'reka_session'
 TTL = 12 * 3600
 TH = timezone(timedelta(hours=7))

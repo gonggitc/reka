@@ -2,9 +2,9 @@
 ต้องตั้ง REKA_LOGIN_EMAIL, REKA_LOGIN_PASSWORD_HASH, REKA_SESSION_SECRET ก่อน"""
 import os
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'api'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fastapi.staticfiles import StaticFiles   # noqa: E402
-import index                                   # noqa: E402
+import app as index                            # noqa: E402
 import uvicorn                                 # noqa: E402
 
 index.app.mount('/', StaticFiles(directory='public', html=True), name='public')

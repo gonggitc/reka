@@ -14,21 +14,21 @@
 ## ทดสอบ
 ```
 cd backend
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 REKA_STOCK_FILE=/path/stock.xlsx REKA_SALES_FILE=/path/sales.xlsx pytest
 ```
 ห้าม commit ไฟล์ข้อมูลจริงเข้า repo (มีข้อมูลลูกค้า)
 
 ## รันในเครื่อง
 ```
-pip install -r requirements.txt uvicorn
+pip install -r requirements-dev.txt
 export REKA_LOGIN_EMAIL=... REKA_SESSION_SECRET=<สุ่ม 32 ตัวอักษรขึ้นไป>
 export REKA_LOGIN_PASSWORD_HASH=$(cd backend && python -m reka_core.auth)
 python dev.py   # เปิด http://localhost:8000
 ```
 
 ## Deploy (Vercel ฟรี)
-1. Vercel → Add New → Project → Import `reka` (ไม่ต้องตั้ง build ใดๆ)
+1. Vercel → Add New → Project → Import `reka` (Application Preset ต้องเป็น FastAPI)
 2. Settings → Environment Variables: `REKA_LOGIN_EMAIL` และ `REKA_LOGIN_PASSWORD` (หรือ `REKA_LOGIN_PASSWORD_HASH`), ใส่ `REKA_SESSION_SECRET` เพิ่มได้ถ้าต้องการ
 3. Redeploy
 
