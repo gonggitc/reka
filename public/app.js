@@ -8,7 +8,19 @@ const COLOR_HEX = {'Espresso Black':'#2c1810','Midnight Blue':'#191970','Space G
   'Blush Pink':'#ffb6c1','Lunar':'#c8c8d4','Grey Matter':'#9ca3af','New Alpine Green':'#6b8e6b','French Taupe':'#b09080',
   'Glacier Grey':'#c0c8d0','Billie Blue':'#4169e1','Forest Green':'#228b22','Sun Kissed':'#f4a460','Cloud Dance':'#f0f0f8',
   'Navy Blue':'#003080','Americano':'#6f4e37','Honeydew':'#cfe0a8','Sky':'#87ceeb'};
-let tab = 'stock', last = null;   // last = {kind, rows, newCodes}
+const HOWTO = {
+  stock: `<ol><li>เข้าสู่ระบบ <a href="https://shipnity.com" target="_blank" rel="noopener">shipnity.com</a></li>
+    <li>ไปที่เมนู <b>สินค้า</b> &gt; <b>ดึงรายงานสินค้า</b></li>
+    <li>กด <b>Export File</b> &gt; <b>ไฟล์เดียว</b> &gt; <b>Export File</b></li>
+    <li>นำไฟล์ที่ได้มาอัปโหลดด้านล่าง</li></ol>`,
+  sales: `<ol><li>เข้าสู่ระบบ <a href="https://shipnity.com" target="_blank" rel="noopener">shipnity.com</a></li>
+    <li>ไปที่เมนู <b>ประวัติ</b> &gt; <b>สินค้าในออเดอร์</b></li>
+    <li>เปลี่ยน <b>วันที่สร้าง</b> เป็นช่วงวันที่ที่ต้องการดึงข้อมูล</li>
+    <li>กด <b>ส่งออกข้อมูล</b> &gt; <b>ไฟล์เดียว</b> &gt; <b>Export File</b></li>
+    <li>นำไฟล์ที่ได้มาอัปโหลดด้านล่าง</li></ol>`,
+};
+let tab = 'stock', last = null;
+$('#howto').innerHTML = HOWTO.stock;   // last = {kind, rows, newCodes}
 const fmt = (n) => Math.round(n).toLocaleString('th-TH');
 const baht = (n) => n >= 1e6 ? '฿' + (n / 1e6).toFixed(2) + 'M' : '฿' + fmt(n);
 const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
@@ -41,6 +53,7 @@ document.querySelectorAll('nav [data-tab]').forEach((b) => b.onclick = () => {
   $('#title').textContent = tab === 'stock' ? 'รายงานสต็อก' : 'รายงานยอดขาย';
   $('#hint').textContent = tab === 'stock' ? 'อัปโหลดไฟล์สต็อก (เช่น Data_10-12-2026.xlsx)'
     : 'อัปโหลดไฟล์ยอดขายรายเดือน — ข้อมูลส่วนตัวลูกค้า (ชื่อ ที่อยู่) จะไม่ถูกส่งออกจากเครื่องคุณ';
+  $('#howto').innerHTML = HOWTO[tab];
   $('#file').value = ''; $('#report').innerHTML = ''; $('#codes').innerHTML = ''; $('#err').textContent = '';
 });
 

@@ -39,3 +39,6 @@ details>div{padding:0 14px 14px}
 .foot{color:var(--gray);font-size:12px;font-style:italic;margin-top:12px}
 @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media print{.top,.upload,#codes,.noprint{display:none!important}body{background:#fff}main{margin:0;max-width:none}.card{box-shadow:none;padding:8px 0}details{border:0}details>div{display:block}}
+
+.howto{margin:0 0 14px;background:var(--sand);border-color:#eadfce}.howto summary{font-size:14px;color:var(--teal)}
+.howto ol{margin:0;padding-left:22px;line-height:1.8}.howto b{color:var(--navy)}
