@@ -8,6 +8,8 @@ from .codes import parse_code, SIZES
 # Bill = Billie Blue — ยืนยันโดย Gong 10 ธ.ค. 2569 (ในเว็บจริงจะเก็บในตาราง colors)
 COLOR_ALIASES = {
     'BILL': 'Billie Blue',
+    'SND': 'Snow Drop',    # ยืนยันโดย Gong 12 ธ.ค. 2569
+    'RUD': 'Rudolph',      # ยืนยันโดย Gong 12 ธ.ค. 2569
     'SKY': 'Sky',          # ยืนยันโดย Gong 11 ธ.ค. 2569 (แก้จาก Sky Blue)
 }
 
