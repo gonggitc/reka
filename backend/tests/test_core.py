@@ -144,3 +144,14 @@ def test_plain_password_env_and_derived_secret():
     assert check_login('staff@example.com', 'abc', env)
     assert not check_login('staff@example.com', 'abcd', env)
     assert len(session_secret(env)) == 32 and session_secret({}) == b''
+
+
+@pytest.mark.skipif(not os.environ.get('REKA_SALES_FILE'), reason='ไม่มีไฟล์')
+def test_top_colors_count_pants_only():
+    from reka_core.master import load_master_json
+    from reka_core.sales import read_sales
+    from reka_core.sales_report import build_sales_report
+    m = load_master_json(os.path.join(os.path.dirname(__file__), '..', 'data', 'products.json'))
+    rows, _ = read_sales(os.environ['REKA_SALES_FILE'])
+    rep = build_sales_report(rows, m)
+    assert dict(rep['top_colors']).get('Snow Drop') == 110     # กางเกง 81 + เซ็ต 29

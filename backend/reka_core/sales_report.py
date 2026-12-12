@@ -2,7 +2,7 @@
 from collections import defaultdict
 from .sales import segment_of
 from .master import COLOR_ALIASES
-from .codes import parse_code
+from .codes import parse_code, PREFIXES
 import re
 
 
@@ -44,11 +44,14 @@ def build_sales_report(rows, master, segment='total'):
             ch[r.channel]['uniforms'] += r.qty
         if p and p.is_uniform:
             types[line] += r.qty
-            if not line.startswith('4.') and p.color.lower() != 'custom':   # กลุ่ม/สั่งพิเศษไม่มีสีเดียว
+            # สีที่ขายดี: นับเฉพาะกางเกง/เซ็ต (1 ชุด = 1 กางเกง) — Gong 12 ธ.ค. 2569
+            if (is_pants_line(line, r.code) and not line.startswith('4.')
+                    and p.color.lower() != 'custom'):
                 colors[normalize_color(p.color) or 'ไม่ทราบสี'] += r.qty
         elif p is None:
             pc = parse_code(r.code)
-            if pc.color and pc.color.upper() in COLOR_ALIASES:
+            if (pc.color and pc.color.upper() in COLOR_ALIASES
+                    and pc.prefix and PREFIXES[pc.prefix][1] in ('pant', 'set')):
                 colors[COLOR_ALIASES[pc.color.upper()]] += r.qty
 
     emb = sum(o.order_total for o in orders.values() if o.embroidery)
